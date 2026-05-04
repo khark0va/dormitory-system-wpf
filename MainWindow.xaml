@@ -1,0 +1,59 @@
+﻿<Window x:Class="DormitorySystemWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dormitory Management System" 
+        Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/DarkTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#8B0000" CornerRadius="5" Margin="0,0,0,10" Padding="10">
+            <StackPanel>
+                <TextBlock Text="🏠 Dormitory Management System" FontSize="20" FontWeight="Bold" 
+                           Foreground="White" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="lblUserInfo" Text="User: " FontSize="12" 
+                           Foreground="#FFDAB9" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <ComboBox x:Name="cmbTables" Width="150" SelectionChanged="cmbTables_SelectionChanged"/>
+            <Button x:Name="btnRefresh" Content="🔄 Refresh" Click="btnRefresh_Click" Width="90"/>
+            <Button x:Name="btnAdd" Content="➕ Add" Click="btnAdd_Click" Width="80"/>
+            <Button x:Name="btnEdit" Content="✏️ Edit" Click="btnEdit_Click" Width="80"/>
+            <Button x:Name="btnDelete" Content="🗑️ Delete" Click="btnDelete_Click" Width="80"/>
+            <Separator Width="20" Visibility="Collapsed"/>
+            <Button x:Name="btnDebtors" Content="💰 Debtors" Click="btnDebtors_Click" Width="100"/>
+            <Button x:Name="btnProblemRooms" Content="⚠️ Problem Rooms" Click="btnProblemRooms_Click" Width="130"/>
+            <Button x:Name="btnLogout" Content="🚪 Logout" Click="btnLogout_Click" Width="80"/>
+        </StackPanel>
+
+        <!-- DataGrid для отображения данных -->
+        <DataGrid x:Name="dgData" Grid.Row="2" AutoGenerateColumns="True" 
+                  CanUserAddRows="False" IsReadOnly="False"
+                  RowHeaderWidth="0" SelectionMode="Single"/>
+
+        <!-- Footer -->
+        <StatusBar Grid.Row="3" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="© 2025 | System for Student Dormitory Management" Foreground="#8B0000"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

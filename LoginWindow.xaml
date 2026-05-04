@@ -1,0 +1,46 @@
+﻿<Window x:Class="DormitorySystemWPF.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Authorization" Height="350" Width="400"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/DarkTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Основная панель -->
+        <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="30">
+            <TextBlock Text="🏠 DORMITORY SYSTEM" FontSize="28" FontWeight="Bold" 
+                       Foreground="#8B0000" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+            <TextBlock Text="Login" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtLogin" Margin="0,0,0,15" Height="30"/>
+
+            <TextBlock Text="Password" Margin="0,0,0,5"/>
+            <PasswordBox x:Name="txtPassword" Margin="0,0,0,20" Height="30"/>
+
+            <Button x:Name="btnLogin" Content="LOGIN" Click="btnLogin_Click" 
+                    Height="40" FontSize="14" FontWeight="Bold" Background="#8B0000"/>
+
+            <TextBlock x:Name="lblError" Foreground="#FF6B6B" 
+                       HorizontalAlignment="Center" Margin="0,10,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <!-- Footer -->
+        <StatusBar Grid.Row="1">
+            <StatusBarItem>
+                <TextBlock Text="Enter your credentials to access the system" FontSize="11"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
