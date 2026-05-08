@@ -7,8 +7,8 @@ namespace DormitorySystemWPF.Helpers
 {
     public static class DatabaseHelper
     {
-        // Строка подключения к LocalDB
-        private static string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=DormitoryDB;Integrated Security=True;Connect Timeout=30;Encrypt=False;";
+        
+        private static string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=DormitoryDB;Integrated Security=True;Connect Timeout=30;";
 
         public static DataTable ExecuteQuery(string query)
         {
@@ -26,7 +26,7 @@ namespace DormitorySystemWPF.Helpers
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Database error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка базы данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             return dt;
         }
@@ -47,7 +47,7 @@ namespace DormitorySystemWPF.Helpers
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Database error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка базы данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             return rowsAffected;
         }
@@ -67,7 +67,7 @@ namespace DormitorySystemWPF.Helpers
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Database error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка базы данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return null;
             }
         }

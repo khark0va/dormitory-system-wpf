@@ -2,6 +2,7 @@
 using System.Data;
 using System.Windows;
 using DormitorySystemWPF.Helpers;
+using DormitorySystemWPF.Models;
 
 namespace DormitorySystemWPF
 {
@@ -9,40 +10,65 @@ namespace DormitorySystemWPF
     {
         public LoginWindow()
         {
-            InitializeComponent();
+            InitializeComponent(); // Открываем окно логина
         }
 
-        private void btnLogin_Click(object sender, RoutedEventArgs e)
+        // Когда нажимаем кнопку "Войти"
+        private void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
-            string login = txtLogin.Text;
-            string password = txtPassword.Password;
+            // Берём то, что написал пользователь в поле "Логин"
+            string login = txtLogin.Text.Trim();
+            // Берём то, что написал пользователь в поле "Пароль"
+            string password = txtPassword.Password.Trim();
 
+            // Если логин или пароль пустые - показываем ошибку
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
-                ShowError("Enter login and password!");
-                return;
+                ShowError("Введите логин и пароль!");
+                return; // Выходим, дальше не идём
             }
 
-            string query = $"SELECT Role FROM Users WHERE Login='{login}' AND Password='{password}'";
-            DataTable result = DatabaseHelper.ExecuteQuery(query);
+            // Ищем в базе пользователя с таким логином и паролем
+            string query = $@"
+        SELECT Id, Login, Role, 
+               (SELECT TOP 1 Id FROM Students WHERE UserId = Users.Id) AS StudentId
+        FROM Users 
+        WHERE Login = '{login}' AND Password = '{password}'";
 
-            if (result.Rows.Count > 0)
+            // Выполняем запрос к базе
+            DataTable dt = DatabaseHelper.ExecuteQuery(query);
+
+            // Если нашли одного пользователя (логин и пароль правильные)
+            if (dt.Rows.Count == 1)
             {
-                string role = result.Rows[0]["Role"].ToString();
-                MainWindow mainWindow = new MainWindow(login, role);
+                // Запоминаем данные пользователя
+                UserSession.UserId = Convert.ToInt32(dt.Rows[0]["Id"]);
+                UserSession.Login = dt.Rows[0]["Login"].ToString();
+                UserSession.Role = dt.Rows[0]["Role"].ToString();
+
+                // Если пользователь - студент, запоминаем его ID
+                object studentId = dt.Rows[0]["StudentId"];
+                UserSession.StudentId = studentId != DBNull.Value ? Convert.ToInt32(studentId) : (int?)null;
+
+                // Открываем главное окно
+                MainWindow mainWindow = new MainWindow();
                 mainWindow.Show();
+
+                // Закрываем окно логина
                 this.Close();
             }
             else
             {
-                ShowError("Invalid login or password!");
+                // Если пользователь не найден - ошибка
+                ShowError("Неверный логин или пароль!");
             }
         }
 
+        // Показываем красную ошибку на экране
         private void ShowError(string message)
         {
-            lblError.Text = message;
-            lblError.Visibility = Visibility.Visible;
+            lblError.Text = message;                 // Текст ошибки
+            lblError.Visibility = Visibility.Visible; // Показываем
         }
     }
 }
